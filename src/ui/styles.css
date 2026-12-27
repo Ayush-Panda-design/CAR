@@ -1,0 +1,303 @@
+:root {
+  --asphalt: #14191f;
+  --asphalt-light: #28313b;
+  --paint: #f2b21b;
+  --text: #eef1f4;
+  --text-muted: #9aa7b4;
+  --error: #ff8a7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--asphalt);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#app canvas {
+  display: block;
+}
+
+/* ---- Loading screen ---- */
+
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  padding: 24px;
+  background: var(--asphalt);
+}
+
+.loading__content {
+  align-self: center;
+  width: min(440px, 100%);
+}
+
+.loading__title {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* The bar is a dashed road centre line that gets painted in as loading progresses. */
+.loading__bar {
+  height: 8px;
+  background: var(--asphalt-light);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 32px, transparent 32px 44px);
+  mask: repeating-linear-gradient(90deg, #000 0 32px, transparent 32px 44px);
+}
+
+.loading__fill {
+  height: 100%;
+  background: var(--paint);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.loading__status {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.loading--error .loading__status {
+  color: var(--error);
+}
+
+.loading__controls {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 2;
+  text-align: center;
+}
+
+.loading__controls kbd {
+  margin-left: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--asphalt-light);
+  color: var(--text);
+  font: inherit;
+}
+
+/* ---- Driving readout ---- */
+
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+}
+
+.hud__notice {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  margin: 0;
+  padding: 6px 14px;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: rgb(20 25 31 / 0.75);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.hud__notice--visible {
+  opacity: 1;
+}
+
+.hud__panel {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 210px;
+  padding: 12px 16px 14px;
+  border-radius: 10px;
+  background: rgb(20 25 31 / 0.6);
+}
+
+.hud__readout {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__gear {
+  width: 1.2em;
+  color: var(--paint);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.hud__speed {
+  flex: 1;
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+}
+
+.hud__unit {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.hud__bar {
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--asphalt-light);
+}
+
+.hud__bar div {
+  height: 100%;
+  background: var(--text);
+  transform-origin: left center;
+}
+
+.hud__bar--boost div {
+  background: var(--paint);
+}
+
+.hud__bar--active div {
+  background: #ff6a2b;
+}
+
+/* ---- Settings ---- */
+
+.settings-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(20 25 31 / 0.6);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.settings-button kbd {
+  margin-left: 6px;
+  color: var(--text-muted);
+  font: inherit;
+}
+
+.settings {
+  position: fixed;
+  top: 60px;
+  right: 16px;
+  z-index: 30;
+  width: min(330px, calc(100% - 32px));
+  max-height: calc(100% - 76px);
+  overflow: auto;
+  padding: 16px 18px 18px;
+  border-radius: 12px;
+  background: rgb(20 25 31 / 0.9);
+}
+
+.settings__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings__header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.settings__close {
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.settings__field {
+  display: block;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings__field > span,
+.settings__field legend {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.settings__field output {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings__field input[type='range'] {
+  width: 100%;
+  accent-color: var(--paint);
+}
+
+.settings__choices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.settings__choices button {
+  padding: 7px 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--asphalt-light);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.settings__choices button[aria-pressed='true'] {
+  background: var(--paint);
+  color: var(--asphalt);
+  font-weight: 700;
+}
+
+.settings-button:focus-visible,
+.settings button:focus-visible,
+.settings input:focus-visible {
+  outline: 2px solid var(--paint);
+  outline-offset: 2px;
+}

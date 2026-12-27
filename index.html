@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14191f" />
+    <title>City Drive</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="loading" class="loading">
+      <div class="loading__content">
+        <h1 class="loading__title">City Drive</h1>
+        <div
+          class="loading__bar"
+          role="progressbar"
+          aria-label="Loading"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="loading__fill" data-loading-fill></div>
+        </div>
+        <p class="loading__status" data-loading-status aria-live="polite">Loading</p>
+      </div>
+      <p class="loading__controls">
+        <kbd>WASD</kbd> drive <kbd>Shift</kbd> boost <kbd>Space</kbd> handbrake
+        <kbd>R</kbd> reset <kbd>C</kbd> camera <kbd>L</kbd> lights <kbd>Z</kbd> hazards <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> car <kbd>V</kbd> free camera <kbd>N</kbd> time of day <kbd>T</kbd> weather <kbd>Esc</kbd> settings <kbd>F</kbd> stats <kbd>G</kbd> debug
+      </p>
+    </div>
+
+    <noscript>This game needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
